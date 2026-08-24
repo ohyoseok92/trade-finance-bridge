@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>수출입 금융 브릿지</title>
+  <style>
+    :root {
+      --yellow: #ffbc00;
+      --yellow-strong: #e9a900;
+      --yellow-soft: #fff6d7;
+      --ink: #24211c;
+      --body: #504a42;
+      --muted: #7c7468;
+      --line: #ddd8cf;
+      --line-soft: #ebe7df;
+      --paper: #ffffff;
+      --page: #f6f4ef;
+      --graphite: #555049;
+      --green: #236c4c;
+      --green-soft: #e8f3ed;
+      --red: #b74234;
+      --red-soft: #faece9;
+      --amber: #966500;
+      --amber-soft: #fff1d0;
+      --radius: 8px;
+      --font: "Segoe UI", "Malgun Gothic", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--page); }
+    body { margin: 0; color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.55; letter-spacing: 0; }
+    button, input, select, textarea { font: inherit; letter-spacing: 0; }
+    button { cursor: pointer; }
+    .topline { height: 6px; background: var(--yellow); }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .header-inner { max-width: 1440px; height: 66px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 14px; }
+    .mark { width: 36px; height: 36px; display: grid; place-items: center; background: var(--yellow); border-radius: 6px; font-weight: 800; color: #332a17; }
+    .brand { min-width: 0; }
+    .brand strong { display: block; font-size: 16px; line-height: 1.25; }
+    .brand span { display: block; color: var(--muted); font-size: 11px; }
+    .mode { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .mode-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+    .mode-dot.live { background: var(--green); }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); gap: 22px; }
+    aside { align-self: start; position: sticky; top: 90px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+    .side-head { padding: 18px 18px 14px; border-bottom: 1px solid var(--line-soft); }
+    .eyebrow { color: var(--amber); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    h1, h2, h3, p { margin: 0; }
+    .side-head h1 { margin-top: 4px; font-size: 19px; }
+    .side-head p { margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .form { padding: 16px 18px 18px; }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--body); font-weight: 650; }
+    .hint { color: var(--muted); font-weight: 400; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); outline: none; }
+    input, select { height: 40px; padding: 0 11px; }
+    textarea { min-height: 82px; padding: 10px 11px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--yellow-strong); box-shadow: 0 0 0 3px rgba(255, 188, 0, .16); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .segmented button { height: 38px; border: 0; border-right: 1px solid var(--line); background: #fff; color: var(--muted); }
+    .segmented button:last-child { border-right: 0; }
+    .segmented button.active { background: var(--yellow-soft); color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--yellow); }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 18px; }
+    .primary, .secondary, .quiet { height: 42px; border-radius: 6px; font-weight: 700; }
+    .primary { border: 1px solid var(--yellow); background: var(--yellow); color: #302816; padding: 0 16px; }
+    .primary:hover { background: var(--yellow-strong); }
+    .secondary { border: 1px solid var(--line); background: #fff; color: var(--body); padding: 0 13px; }
+    .quiet { border: 0; background: transparent; color: var(--muted); padding: 0 8px; }
+    button:disabled { cursor: wait; opacity: .55; }
+    main { min-width: 0; }
+    .ask { background: var(--graphite); color: #fff; border-radius: var(--radius); padding: 18px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+    .ask label { color: #eee9df; }
+    .ask textarea { min-height: 64px; background: #fff; color: var(--ink); }
+    .ask .primary { min-width: 104px; }
+    .quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .quick button { border: 1px solid #777068; color: #eee9df; background: transparent; border-radius: 5px; padding: 5px 9px; font-size: 11px; }
+    .quick button:hover { border-color: var(--yellow); color: var(--yellow); }
+    .activity { margin-top: 16px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius); }
+    .section-head { min-height: 48px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line-soft); }
+    .section-head h2 { font-size: 14px; }
+    .section-head .meta { margin-left: auto; color: var(--muted); font-size: 11px; }
+    .trace { padding: 12px 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .trace-item { min-height: 66px; padding: 10px; border-left: 3px solid var(--line); background: var(--page); }
+    .trace-item strong { display: block; font-size: 12px; }
+    .trace-item span { display: block; margin-top: 3px; color: var(--muted); font-size: 10.5px; line-height: 1.35; }
+    .trace-item.running { border-left-color: var(--yellow); }
+    .trace-item.done { border-left-color: var(--green); background: var(--green-soft); }
+    .trace-item.error { border-left-color: var(--red); background: var(--red-soft); }
+    .empty { margin-top: 16px; padding: 54px 24px; text-align: center; background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); }
+    .empty strong { display: block; font-size: 17px; }
+    .empty span { display: block; margin-top: 7px; color: var(--muted); }
+    .report { display: none; margin-top: 16px; }
+    .report.visible { display: block; }
+    .answer { padding: 18px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--yellow); white-space: pre-line; font-size: 14px; }
+    .summary-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; padding: 4px 8px; color: var(--body); font-size: 11px; }
+    .tabs { margin-top: 16px; display: flex; overflow-x: auto; border-bottom: 1px solid var(--line); }
+    .tab { flex: 0 0 auto; border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 11px 15px; color: var(--muted); font-weight: 650; }
+    .tab.active { border-bottom-color: var(--yellow); color: var(--ink); }
+    .pane { display: none; padding-top: 14px; }
+    .pane.active { display: block; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .metric { min-height: 104px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+    .metric.emphasis { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .metric .k { color: var(--muted); font-size: 11px; }
+    .metric.emphasis .k { color: #bfb8ad; }
+    .metric .v { margin-top: 8px; font-size: 21px; line-height: 1.2; font-weight: 760; font-variant-numeric: tabular-nums; }
+    .metric.emphasis .v { color: var(--yellow); }
+    .metric .d { margin-top: 6px; color: var(--muted); font-size: 10.5px; }
+    .work-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: 12px; margin-top: 12px; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+    .panel-head { min-height: 44px; padding: 10px 14px; border-bottom: 1px solid var(--line-soft); display: flex; align-items: center; }
+    .panel-head h3 { font-size: 13px; }
+    .panel-body { padding: 14px; }
+    canvas { display: block; width: 100%; height: 230px; }
+    .scenario { width: 100%; border-collapse: collapse; }
+    .scenario th, .scenario td { padding: 10px 8px; border-bottom: 1px solid var(--line-soft); text-align: right; font-size: 12px; }
+    .scenario th:first-child, .scenario td:first-child { text-align: left; }
+    .scenario th { color: var(--muted); background: var(--page); font-size: 10.5px; }
+    .note { margin-top: 10px; padding: 10px 12px; background: var(--yellow-soft); color: var(--body); border-left: 3px solid var(--yellow-strong); font-size: 11px; }
+    .country-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px; }
+    .grade { display: flex; align-items: baseline; gap: 10px; }
+    .grade strong { font-size: 42px; line-height: 1; color: var(--amber); }
+    .grade span { color: var(--muted); }
+    .recommendations { margin: 14px 0 0; padding-left: 18px; color: var(--body); }
+    .recommendations li { margin: 6px 0; }
+    .data-table { width: 100%; margin-top: 12px; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+    .data-table th, .data-table td { padding: 9px 11px; border-bottom: 1px solid var(--line-soft); text-align: left; font-size: 11px; }
+    .data-table th { background: var(--page); color: var(--muted); font-size: 10px; }
+    .source-link { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
+    .product-table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+    .product-table th, .product-table td { padding: 11px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+    .product-table th { background: var(--page); color: var(--muted); font-size: 10.5px; }
+    .product-table td { font-size: 12px; }
+    .fit { display: inline-block; min-width: 50px; text-align: center; padding: 3px 7px; border-radius: 4px; font-weight: 700; font-size: 10px; color: var(--green); background: var(--green-soft); }
+    .fit.limit { color: var(--amber); background: var(--amber-soft); }
+    .lc-layout { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr); gap: 12px; }
+    .lc-fields { display: grid; grid-template-columns: 140px 1fr; gap: 0; border-top: 1px solid var(--line-soft); }
+    .lc-fields dt, .lc-fields dd { margin: 0; padding: 8px; border-bottom: 1px solid var(--line-soft); font-size: 11px; }
+    .lc-fields dt { color: var(--muted); background: var(--page); }
+    .issue { margin-bottom: 8px; padding: 10px 11px; border-left: 3px solid var(--line); background: var(--page); }
+    .issue.warning, .issue.high { border-left-color: var(--red); background: var(--red-soft); }
+    .issue strong { display: block; font-size: 12px; }
+    .issue span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .chat { margin-top: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+    .messages { max-height: 320px; overflow-y: auto; padding: 14px; }
+    .message { max-width: 84%; margin-bottom: 10px; padding: 10px 12px; border-radius: 7px; white-space: pre-line; }
+    .message.user { margin-left: auto; background: var(--graphite); color: #fff; }
+    .message.agent { background: var(--page); border: 1px solid var(--line-soft); }
+    .message .who { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9.5px; font-weight: 700; }
+    .message.user .who { color: #d7d1c8; }
+    .disclaimer { margin-top: 18px; color: var(--muted); font-size: 10.5px; }
+    .loading-line { height: 3px; background: var(--line-soft); overflow: hidden; display: none; }
+    .loading-line.active { display: block; }
+    .loading-line::after { content: ""; display: block; width: 35%; height: 100%; background: var(--yellow); animation: load 1s infinite ease-in-out; }
+    @keyframes load { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
+    @media (max-width: 1060px) {
+      .shell { grid-template-columns: 1fr; }
+      main { order: -1; }
+      aside { position: static; order: 0; }
+      .form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 14px; }
+      .actions { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .header-inner, .shell { padding-left: 14px; padding-right: 14px; }
+      .shell { padding-top: 14px; }
+      aside { order: -1; }
+      main { order: 0; }
+      .form { display: block; }
+      .ask { grid-template-columns: 1fr; }
+      .trace { grid-template-columns: 1fr 1fr; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .work-grid, .country-layout, .lc-layout { grid-template-columns: 1fr; }
+      .product-table { min-width: 700px; }
+      .table-scroll { overflow-x: auto; }
+      .mode span { display: none; }
+    }
+    @media (max-width: 440px) {
+      .two, .trace, .metrics { grid-template-columns: 1fr; }
+      .brand span { display: none; }
+      .metric { min-height: 88px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="header-inner">
+      <div class="mark">KB</div>
+      <div class="brand"><strong>수출입 금융 브릿지</strong><span>Trade Finance Agent Workspace</span></div>
+      <div class="mode"><i class="mode-dot" id="modeDot"></i><span id="systemMode">연결 확인 중</span></div>
+    </div>
+    <div class="loading-line" id="loadingLine"></div>
+  </header>
+
+  <div class="shell">
+    <aside>
+      <div class="side-head">
+        <div class="eyebrow">Transaction Context</div>
+        <h1>거래 정보</h1>
+        <p>오케스트레이터가 이 맥락을 대화 중 계속 기억합니다.</p>
+      </div>
+      <form class="form" id="tradeForm">
+        <div class="field">
+          <label>사업자 유형</label>
+          <div class="segmented" data-field="biz_type">
+            <button type="button" class="active" data-value="sme">중소기업</button>
+            <button type="button" data-value="solo">개인사업자</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>거래 방향</label>
+          <div class="segmented" data-field="direction">
+            <button type="button" class="active" data-value="export">수출</button>
+            <button type="button" data-value="import">수입</button>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="country">상대국</label><select id="country"><option value="vn">베트남</option><option value="cn">중국</option><option value="us">미국</option><option value="jp">일본</option><option value="id">인도네시아</option><option value="de">독일</option></select></div>
+          <div class="field"><label for="item">품목</label><select id="item"><option>자동차부품</option><option>전자부품</option><option>기계류</option><option>화장품</option><option>식품·농수산</option><option>섬유·의류</option></select></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="payment">결제 조건</label><select id="payment"><option value="lc">신용장 (L/C)</option><option value="tt">송금 (T/T)</option><option value="da">D/A·D/P</option></select></div>
+          <div class="field"><label for="currency">통화</label><select id="currency"><option>USD</option><option>EUR</option><option>JPY</option><option>CNY</option></select></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="amount">거래 금액</label><input id="amount" type="number" min="1" value="500000"></div>
+          <div class="field"><label for="horizon">결제까지</label><select id="horizon"><option value="30">30일</option><option value="60">60일</option><option value="90">90일</option><option value="120">120일</option><option value="180">180일</option></select></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="hasExport">수출실적</label><select id="hasExport"><option value="unknown">확인 필요</option><option value="yes">보유</option><option value="no">없음</option></select></div>
+          <div class="field"><label for="businessAge">업력 <span class="hint">년</span></label><input id="businessAge" type="number" min="0" step="0.5" placeholder="예: 3"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="location">사업장 소재지 <span class="hint">선택</span></label><input id="location" type="text" placeholder="예: 서울"></div>
+          <div class="field"><label for="industryEligible">정책자금 업종</label><select id="industryEligible"><option value="unknown">확인 필요</option><option value="yes">지원 가능</option><option value="no">제외업종</option></select></div>
+        </div>
+        <div class="field"><label for="lossLimit">허용 손실 <span class="hint">만원</span></label><input id="lossLimit" type="number" min="0" value="2000"></div>
+        <div class="field" id="lcField"><label for="lcText">MT700 조건 <span class="hint">선택</span></label><textarea id="lcText" placeholder=":31D:260930 SEOUL&#10;:32B:USD500000,&#10;:44C:260815&#10;:46A:COMMERCIAL INVOICE..."></textarea></div>
+        <div class="actions">
+          <button class="primary" id="analyzeBtn" type="submit">전체 분석 실행</button>
+          <button class="secondary" id="resetBtn" type="button" title="입력과 대화 초기화">초기화</button>
+        </div>
+      </form>
+    </aside>
+
+    <main>
+      <section class="ask">
+        <div>
+          <label for="question">에이전트에게 질문</label>
+          <textarea id="question" placeholder="예: 베트남에 자동차부품 50만 달러를 수출합니다. 무엇을 준비해야 하나요?"></textarea>
+          <div class="quick">
+            <button type="button" data-question="헤지를 하지 않으면 손실 위험이 얼마나 커지나요?">헤지 미실행 비교</button>
+            <button type="button" data-question="추천 상품의 우선순위와 이유를 알려주세요.">상품 우선순위</button>
+            <button type="button" data-question="이 국가 거래에서 먼저 확인할 위험은 무엇인가요?">국가 위험</button>
+            <button type="button" data-question="신용장 조건에서 주의할 항목을 점검해 주세요.">신용장 점검</button>
+          </div>
+        </div>
+        <button class="primary" id="askBtn" type="button">질문 보내기</button>
+      </section>
+
+      <section class="activity">
+        <div class="section-head"><h2>에이전트 실행 경로</h2><span class="meta" id="traceMeta">대기 중</span></div>
+        <div class="trace" id="traceList">
+          <div class="trace-item"><strong>오케스트레이터</strong><span>거래 맥락을 기다리고 있습니다.</span></div>
+        </div>
+      </section>
+
+      <section class="empty" id="emptyState"><strong>분석할 거래를 입력해 주세요</strong><span>자연어 질문 또는 왼쪽의 구조화 입력을 사용할 수 있습니다.</span></section>
+
+      <section class="report" id="report">
+        <div class="answer" id="answer"></div>
+        <div class="summary-tags" id="summaryTags"></div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-pane="fx" type="button">환리스크·환헤지</button>
+          <button class="tab" data-pane="country" type="button">국가·시장</button>
+          <button class="tab" data-pane="products" type="button">금융상품·정책자금</button>
+          <button class="tab" data-pane="lc" type="button">신용장</button>
+        </div>
+
+        <div class="pane active" id="pane-fx">
+          <div class="metrics" id="fxMetrics"></div>
+          <div class="work-grid">
+            <section class="panel"><div class="panel-head"><h3>만기 원화금액 분포</h3></div><div class="panel-body"><canvas id="distributionChart" width="720" height="260"></canvas><div class="note" id="fxNote"></div></div></section>
+            <section class="panel"><div class="panel-head"><h3>헤지 비율별 비교</h3></div><div class="panel-body table-scroll"><table class="scenario"><thead><tr><th>헤지</th><th>기대금액</th><th>위험금액</th><th>변동성</th></tr></thead><tbody id="scenarioBody"></tbody></table></div></section>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-country">
+          <div class="country-layout">
+            <section class="panel"><div class="panel-head"><h3>종합 등급</h3></div><div class="panel-body"><div class="grade"><strong id="countryGrade">-</strong><span id="countryLabel">분석 전</span></div><canvas id="radarChart" width="360" height="260"></canvas></div></section>
+            <section class="panel"><div class="panel-head"><h3>판단 근거와 권고</h3></div><div class="panel-body"><p id="countrySummary"></p><ul class="recommendations" id="countryRecommendations"></ul><div class="note" id="countryNotice"></div></div></section>
+          </div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>실데이터 지표</th><th>기준연도</th><th>값</th><th>출처</th></tr></thead><tbody id="indicatorBody"></tbody></table></div>
+        </div>
+
+        <div class="pane" id="pane-products">
+          <div class="table-scroll"><table class="product-table"><thead><tr><th>분류</th><th>기관·상품</th><th>적합도</th><th>추천 근거</th><th>자격 판정</th><th>공식 출처</th></tr></thead><tbody id="productBody"></tbody></table></div>
+          <div class="note" id="productNotice"></div>
+        </div>
+
+        <div class="pane" id="pane-lc">
+          <div class="lc-layout">
+            <section class="panel"><div class="panel-head"><h3>주요 조건</h3></div><div class="panel-body"><dl class="lc-fields" id="lcSummary"></dl></div></section>
+            <section class="panel"><div class="panel-head"><h3>유의사항</h3></div><div class="panel-body" id="lcIssues"></div></section>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat" id="chatSection">
+        <div class="section-head"><h2>후속 대화</h2><span class="meta">현재 거래 맥락 유지</span></div>
+        <div class="messages" id="messages"><div class="message agent"><span class="who">AGENT</span>거래를 입력하면 분석 결과를 바탕으로 후속 질문에 답하겠습니다.</div></div>
+      </section>
+      <p class="disclaimer">본 분석은 정보 제공 목적입니다. 실제 금융상품 가입, 신용장 심사, 보험·보증 신청 전에는 최신 약관과 자격요건을 확인해야 합니다.</p>
+    </main>
+  </div>
+
+  <script>
+  (() => {
+    const state = { sessionId: sessionStorage.getItem('kbTradeSession') || '', biz_type: 'sme', direction: 'export', response: null, busy: false };
+    const $ = (id) => document.getElementById(id);
+    const countryNames = { vn: '베트남', cn: '중국', us: '미국', jp: '일본', id: '인도네시아', de: '독일' };
+    const money = (n) => Number.isFinite(+n) ? (+n / 100000000).toLocaleString('ko-KR', {maximumFractionDigits: 2}) + '억원' : '-';
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+
+    document.querySelectorAll('.segmented').forEach(group => {
+      group.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        group.querySelectorAll('button').forEach(item => item.classList.toggle('active', item === button));
+        state[group.dataset.field] = button.dataset.value;
+      });
+    });
+    $('payment').addEventListener('change', () => $('lcField').style.display = $('payment').value === 'lc' ? 'block' : 'none');
+    document.querySelectorAll('.quick button').forEach(button => button.addEventListener('click', () => { $('question').value = button.dataset.question; $('question').focus(); }));
+    document.querySelectorAll('.tab').forEach(button => button.addEventListener('click', () => switchPane(button.dataset.pane)));
+
+    $('tradeForm').addEventListener('submit', async event => { event.preventDefault(); await request('/api/analyze', { transaction: transaction() }, '전체 거래 분석'); });
+    $('askBtn').addEventListener('click', async () => {
+      const message = $('question').value.trim();
+      if (!message) { $('question').focus(); return; }
+      addMessage('user', message);
+      $('question').value = '';
+      await request('/api/chat', { message, transaction: transaction() }, '질문 판단');
+    });
+    $('question').addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); $('askBtn').click(); } });
+    $('resetBtn').addEventListener('click', reset);
+
+    function transaction() {
+      const triState = id => $(id).value === 'unknown' ? null : $(id).value === 'yes';
+      return {
+        biz_type: state.biz_type,
+        direction: state.direction,
+        country: $('country').value,
+        item: $('item').value,
+        payment_term: $('payment').value,
+        amount: Number($('amount').value),
+        currency: $('currency').value,
+        horizon_days: Number($('horizon').value),
+        loss_limit_krw: Number($('lossLimit').value) * 10000,
+        lc_text: $('lcText').value.trim() || null,
+        has_export_record: triState('hasExport'),
+        business_age_years: $('businessAge').value === '' ? null : Number($('businessAge').value),
+        location: $('location').value.trim() || null,
+        industry_eligible: triState('industryEligible')
+      };
+    }
+
+    async function request(path, payload, label) {
+      if (state.busy) return;
+      state.busy = true;
+      setBusy(true);
+      showPlanning(label);
+      try {
+        const requestId = crypto.randomUUID();
+        const headers = {'Content-Type':'application/json', 'X-Request-ID':requestId, 'X-Request-Purpose':'demo', 'Idempotency-Key':crypto.randomUUID()};
+        const response = await fetch(path, { method: 'POST', headers, body: JSON.stringify({ ...payload, session_id: state.sessionId || null }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || '요청에 실패했습니다.');
+        state.response = data;
+        state.sessionId = data.session_id;
+        sessionStorage.setItem('kbTradeSession', state.sessionId);
+        render(data);
+        addMessage('agent', data.answer);
+      } catch (error) {
+        showError(error.message);
+        addMessage('agent', '처리하지 못했습니다. ' + error.message);
+      } finally {
+        state.busy = false;
+        setBusy(false);
+      }
+    }
+
+    function setBusy(busy) {
+      $('loadingLine').classList.toggle('active', busy);
+      $('analyzeBtn').disabled = busy;
+      $('askBtn').disabled = busy;
+      if (busy) $('traceMeta').textContent = '실행 중';
+      else if (!state.response) $('traceMeta').textContent = '대기 중';
+    }
+
+    function showPlanning(label) {
+      $('traceList').innerHTML = [
+        ['오케스트레이터', label + ' 요청 해석 중'],
+        ['도구 선택', '필요한 전문 에이전트 판단 중'],
+        ['전문 분석', '구조화된 결과 계산 대기'],
+        ['결과 종합', '근거 설명 준비 중']
+      ].map((item, index) => `<div class="trace-item ${index === 0 ? 'running' : ''}"><strong>${item[0]}</strong><span>${item[1]}</span></div>`).join('');
+    }
+
+    function render(data) {
+      $('emptyState').style.display = 'none';
+      $('report').classList.add('visible');
+      $('answer').textContent = data.answer;
+      renderTrace(data);
+      renderTags(data.transaction, data.mode);
+      renderFx(data.results.analyze_fx_risk);
+      renderCountry(data.results.assess_country_risk);
+      renderProducts(data.results.match_products);
+      renderLc(data.results.review_lc);
+      const first = data.used_tools?.includes('analyze_fx_risk') ? 'fx' : data.used_tools?.includes('assess_country_risk') ? 'country' : data.used_tools?.includes('match_products') ? 'products' : 'lc';
+      switchPane(first);
+    }
+
+    function renderTrace(data) {
+      const traces = data.trace?.length ? data.trace : [{label:'오케스트레이터', status:'completed', reason:'대화 맥락에서 답변'}];
+      $('traceList').innerHTML = traces.map(item => `<div class="trace-item ${item.status === 'completed' ? 'done' : item.status}"><strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.reason || item.status)}</span></div>`).join('');
+      $('traceMeta').textContent = `${data.mode} · ${data.used_tools?.length || 0}개 도구`;
+    }
+
+    function renderTags(tx, mode) {
+      const values = [mode.startsWith('llm:') ? 'LLM 판단' : '데모 판단기', tx.biz_type === 'solo' ? '개인사업자' : '중소기업', tx.direction === 'import' ? '수입' : '수출', countryNames[tx.country], tx.currency && tx.amount ? `${tx.currency} ${Number(tx.amount).toLocaleString('ko-KR')}` : null, tx.horizon_days ? `${tx.horizon_days}일` : null].filter(Boolean);
+      $('summaryTags').innerHTML = values.map(value => `<span class="tag">${escapeHtml(value)}</span>`).join('');
+    }
+
+    function renderFx(fx) {
+      if (!fx || fx.error) {
+        $('fxMetrics').innerHTML = '<div class="metric"><div class="k">환리스크</div><div class="v">분석 대기</div><div class="d">금액·통화·결제시점이 필요합니다.</div></div>';
+        clearCanvas('distributionChart'); $('scenarioBody').innerHTML = ''; $('fxNote').textContent = '정량 분석 결과가 아직 없습니다.'; return;
+      }
+      const metrics = [
+        ['현재 노출액', money(fx.current_krw), `${fx.currency} ${Number(fx.notional_fx).toLocaleString('ko-KR')}`],
+        ['95% 예상 손실', money(fx.var95_loss_krw), `부트스트랩 ${money(fx.bootstrap_var95_loss_krw)}`],
+        ['권장 헤지 비율', Math.round(fx.recommended_hedge_ratio * 100) + '%', fx.hedge_direction],
+        ['이론 선물환', Number(fx.forward).toLocaleString('ko-KR'), `현물 ${Number(fx.spot).toLocaleString('ko-KR')} · 변동성 ${fx.annual_volatility_pct}%`]
+      ];
+      $('fxMetrics').innerHTML = metrics.map((item, index) => `<div class="metric ${index === 2 ? 'emphasis' : ''}"><div class="k">${item[0]}</div><div class="v">${item[1]}</div><div class="d">${item[2]}</div></div>`).join('');
+      $('scenarioBody').innerHTML = (fx.scenarios || []).map(row => `<tr><td>${Math.round(row.ratio * 100)}%</td><td>${money(row.expected_krw)}</td><td>${money(row.risk_amount_krw)}</td><td>${money(row.standard_deviation_krw)}</td></tr>`).join('');
+      const foreignRateDate = fx.foreign_rate_as_of ? `, 상대금리 기준일 ${fx.foreign_rate_as_of}` : '';
+      $('fxNote').textContent = `${fx.methodology.join(' · ')} 기준. 환율: ${fx.data_source} (${fx.as_of}) · 금리: ${fx.rate_source} (원화 ${fx.krw_interest_rate_pct}%, 상대통화 ${fx.foreign_interest_rate_pct}%${foreignRateDate})${fx.small_transaction_constraint ? ' · 소액 거래 최소 계약단위 확인 필요' : ''}. ${fx.rate_notice || ''}`;
+      drawDistribution(fx.distribution || []);
+    }
+
+    function renderCountry(data) {
+      if (!data || data.error) { $('countryGrade').textContent = '-'; $('countryLabel').textContent = '분석 대기'; $('countrySummary').textContent = '상대국과 품목 정보가 필요합니다.'; $('countryRecommendations').innerHTML = ''; $('indicatorBody').innerHTML = '<tr><td colspan="4">실데이터 조회 전입니다.</td></tr>'; clearCanvas('radarChart'); return; }
+      $('countryGrade').textContent = data.grade;
+      $('countryLabel').textContent = `${data.country_name} · ${data.label} · ${data.score}점`;
+      const trade = data.trade_statistics || {};
+      const tradeText = trade.latest_value_usd ? ` 최근 교역액 USD ${Number(trade.latest_value_usd).toLocaleString('ko-KR')} (${trade.latest_year}), 전년비 ${trade.yoy_pct ?? '-'}%를 반영했습니다.` : '';
+      $('countrySummary').textContent = `${data.item} ${data.direction === 'export' ? '수출' : '수입'} 거래의 통화·교역·거시·회수·바이어 신용 위험을 합산했습니다.${tradeText}`;
+      $('countryRecommendations').innerHTML = data.recommendations.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+      const sources = (data.sources || []).map(item => item.url ? `<a class="source-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>` : escapeHtml(item.name)).join(' · ');
+      const card = data.model_card || {};
+      const weights = Object.entries(card.weights || {}).map(([key, value]) => `${key} ${Math.round(value * 100)}%`).join(' · ');
+      const publicInfo = data.public_country_info || {};
+      const publicHighlights = (publicInfo.highlights || []).map(item => item.title || item.category).filter(Boolean).join(', ');
+      const publicStatus = data.public_data_status === 'live'
+        ? `KOTRA 국가정보 실시간 조회${publicHighlights ? `: ${escapeHtml(publicHighlights)}` : ''}`
+        : data.public_data_status === 'fallback'
+          ? 'KOTRA 국가정보 조회 실패, 기본 분석 계속'
+          : 'KOTRA 국가정보 API 키 주입 대기';
+      $('countryNotice').innerHTML = `${escapeHtml(data.data_notice)}<br>모드: ${escapeHtml(data.data_mode)} · 출처: ${sources || '내장 기준'}<br>${publicStatus}<br>${escapeHtml(data.model_notice || '')}<br>모형: ${escapeHtml(card.type || 'expert-heuristic')} ${escapeHtml(card.version || '')} · 신뢰도 ${escapeHtml(card.confidence || '-')} · ${escapeHtml(card.calibration_status || '')}${weights ? `<br>가중치: ${escapeHtml(weights)}` : ''}`;
+      $('indicatorBody').innerHTML = (data.indicators || []).length ? data.indicators.map(item => `<tr><td>${escapeHtml(item.label)}</td><td>${escapeHtml(item.year)}</td><td>${Number(item.value).toLocaleString('ko-KR', {maximumFractionDigits: 2})} ${escapeHtml(item.unit)}</td><td><a class="source-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener">World Bank</a></td></tr>`).join('') : '<tr><td colspan="4">실시간 거시지표 조회 실패 · 기준 프로파일 사용</td></tr>';
+      drawRadar(data.components);
+    }
+
+    function renderProducts(data) {
+      if (!data || data.error) { $('productBody').innerHTML = '<tr><td colspan="6">사업자 유형과 거래방향이 필요합니다.</td></tr>'; $('productNotice').textContent = '상품 매칭 결과가 아직 없습니다.'; return; }
+      $('productBody').innerHTML = data.products.map(item => { const link = item.source_url ? `<a class="source-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener">공식 안내</a>` : '은행 상담'; const limited = item.fit !== '적합'; return `<tr><td>${escapeHtml(item.category)}</td><td><span class="hint">${escapeHtml(item.provider)}</span><br><strong>${escapeHtml(item.name)}</strong></td><td><span class="fit ${limited ? 'limit' : ''}">${escapeHtml(item.fit)}</span></td><td>${escapeHtml(item.reason)}</td><td>${escapeHtml((item.eligibility_reasons || []).join(' · '))}<br><span class="hint">${escapeHtml(item.condition)}</span></td><td>${link}</td></tr>`; }).join('');
+      $('productNotice').textContent = data.verification_notice;
+    }
+
+    function renderLc(data) {
+      if (!data || data.error) { $('lcSummary').innerHTML = '<dt>상태</dt><dd>신용장 거래에서만 실행됩니다.</dd>'; $('lcIssues').innerHTML = ''; return; }
+      const entries = Object.entries(data.summary || {});
+      $('lcSummary').innerHTML = entries.length ? entries.map(([key, value]) => `<dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd>`).join('') : '<dt>상태</dt><dd>MT700 전문 미입력</dd>';
+      $('lcIssues').innerHTML = (data.issues || []).map(item => `<div class="issue ${item.severity}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.detail)}</span></div>`).join('') + `<div class="note">${escapeHtml(data.notice)}${data.rule_version ? ` · 규칙 ${escapeHtml(data.rule_version)}` : ''}</div>`;
+    }
+
+    function switchPane(name) {
+      document.querySelectorAll('.tab').forEach(button => button.classList.toggle('active', button.dataset.pane === name));
+      document.querySelectorAll('.pane').forEach(pane => pane.classList.toggle('active', pane.id === 'pane-' + name));
+      if (name === 'fx' && state.response?.results?.analyze_fx_risk) requestAnimationFrame(() => drawDistribution(state.response.results.analyze_fx_risk.distribution || []));
+      if (name === 'country' && state.response?.results?.assess_country_risk) requestAnimationFrame(() => drawRadar(state.response.results.assess_country_risk.components));
+    }
+
+    function canvasSetup(id) {
+      const canvas = $(id), rect = canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1;
+      const width = Math.max(260, rect.width), height = 230;
+      canvas.width = width * ratio; canvas.height = height * ratio; canvas.style.height = height + 'px';
+      const ctx = canvas.getContext('2d'); ctx.setTransform(ratio, 0, 0, ratio, 0, 0); return {ctx, width, height};
+    }
+    function clearCanvas(id) { const {ctx, width, height} = canvasSetup(id); ctx.clearRect(0, 0, width, height); }
+
+    function drawDistribution(points) {
+      const {ctx, width, height} = canvasSetup('distributionChart'); ctx.clearRect(0, 0, width, height);
+      if (!points.length) return;
+      const pad = {l:42, r:16, t:14, b:34}, w = width-pad.l-pad.r, h = height-pad.t-pad.b;
+      ctx.strokeStyle = '#e4dfd6'; ctx.lineWidth = 1;
+      for (let i=0;i<4;i++) { const y=pad.t+h*i/3; ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(width-pad.r,y); ctx.stroke(); }
+      const min = Math.min(...points.map(p=>p.value)), max = Math.max(...points.map(p=>p.value));
+      ctx.beginPath(); points.forEach((p,i)=>{ const x=pad.l+(p.value-min)/(max-min||1)*w, y=pad.t+(1-p.density)*h; i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+      ctx.lineTo(width-pad.r,pad.t+h); ctx.lineTo(pad.l,pad.t+h); ctx.closePath(); ctx.fillStyle='rgba(255,188,0,.18)'; ctx.fill();
+      ctx.beginPath(); points.forEach((p,i)=>{ const x=pad.l+(p.value-min)/(max-min||1)*w, y=pad.t+(1-p.density)*h; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.strokeStyle='#b57e00'; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle='#7c7468'; ctx.font='11px Segoe UI'; ctx.textAlign='center';
+      [0,.25,.5,.75,1].forEach(r=>ctx.fillText((min+(max-min)*r).toFixed(1),pad.l+w*r,height-10));
+    }
+
+    function drawRadar(components) {
+      const {ctx, width, height} = canvasSetup('radarChart'); ctx.clearRect(0,0,width,height); if (!components) return;
+      const labels=['통화','교역','거시','회수','신용'], values=[components.currency_volatility,components.trade_slowdown,components.macro_risk,components.recovery_risk,components.buyer_credit_risk];
+      const cx=width/2, cy=height/2+4, radius=Math.min(width,height)*.34, count=5;
+      const point=(index, scale)=>{const a=-Math.PI/2+index*Math.PI*2/count;return [cx+Math.cos(a)*radius*scale,cy+Math.sin(a)*radius*scale];};
+      ctx.strokeStyle='#ddd8cf'; ctx.lineWidth=1;
+      [.25,.5,.75,1].forEach(scale=>{ctx.beginPath();for(let i=0;i<count;i++){const [x,y]=point(i,scale);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.stroke();});
+      for(let i=0;i<count;i++){const [x,y]=point(i,1);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();}
+      ctx.beginPath();values.forEach((v,i)=>{const [x,y]=point(i,v/100);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.fillStyle='rgba(35,108,76,.18)';ctx.fill();ctx.strokeStyle='#236c4c';ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle='#60584c';ctx.font='11px Segoe UI';ctx.textAlign='center';labels.forEach((label,i)=>{const [x,y]=point(i,1.18);ctx.fillText(label,x,y+4);});
+    }
+
+    function addMessage(role, text) {
+      const div = document.createElement('div'); div.className = 'message ' + role;
+      const who = document.createElement('span'); who.className='who'; who.textContent=role==='user'?'USER':'AGENT';
+      div.appendChild(who); div.appendChild(document.createTextNode(text)); $('messages').appendChild(div); $('messages').scrollTop = $('messages').scrollHeight;
+    }
+    function showError(message) { $('traceList').innerHTML = `<div class="trace-item error"><strong>처리 오류</strong><span>${escapeHtml(message)}</span></div>`; $('traceMeta').textContent='오류'; }
+
+    async function reset() {
+      if (state.sessionId) fetch('/api/reset', {method:'POST',headers:{'Content-Type':'application/json','X-Request-ID':crypto.randomUUID(),'X-Request-Purpose':'demo'},body:JSON.stringify({session_id:state.sessionId})}).catch(()=>{});
+      sessionStorage.removeItem('kbTradeSession'); state.sessionId=''; state.response=null;
+      $('report').classList.remove('visible'); $('emptyState').style.display='block'; $('traceMeta').textContent='대기 중';
+      $('traceList').innerHTML='<div class="trace-item"><strong>오케스트레이터</strong><span>거래 맥락을 기다리고 있습니다.</span></div>';
+      $('messages').innerHTML='<div class="message agent"><span class="who">AGENT</span>새 거래 맥락을 시작했습니다.</div>';
+    }
+
+    fetch('/api/health').then(response=>response.json()).then(data=>{
+      const live=data.llm?.operational ?? data.llm?.available; $('modeDot').classList.toggle('live',live); $('systemMode').textContent=live?`${data.llm_mode.toUpperCase()} LLM 오케스트레이터`:(data.llm?.last_error_code?`${data.llm_mode.toUpperCase()} 오류 · 로컬 폴백`:(data.llm?.required?'LLM 키 설정 필요':'LLM 키 없음 · 로컬 오케스트레이터'));
+    }).catch(()=>{ $('systemMode').textContent='서버 연결 필요'; });
+    window.addEventListener('resize',()=>{ if(state.response){const fx=state.response.results?.analyze_fx_risk;if(fx)drawDistribution(fx.distribution||[]);const country=state.response.results?.assess_country_risk;if(country)drawRadar(country.components);} });
+  })();
+  </script>
+</body>
+</html>
