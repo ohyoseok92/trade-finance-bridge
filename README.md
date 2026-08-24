@@ -149,3 +149,7 @@ PowerShell -ExecutionPolicy Bypass -File scripts/build_code_zip.ps1
 테스트는 개인정보 가명처리, 프롬프트 공격 차단, 도구 권한, 속도 제한, 암호화 세션, 사용자 격리, 감사 체인 변조 탐지, 보안 헤더와 API 멱등성을 포함한다. 자세한 운영 통제와 한계는 [SECURITY.md](SECURITY.md), 실행 흐름은 [BANK_ARCHITECTURE.md](BANK_ARCHITECTURE.md)를 참고한다.
 
 최종 프론트엔드는 `agent_app.html` 하나이며 `server.py`가 이를 제공한다. 패키징 스크립트는 실제 `.env`, 감사로그, 캐시, 테스트 부산물을 제외한다.
+
+## 라이선스
+
+이 프로젝트는 [MIT License](LICENSE)로 공개합니다.
